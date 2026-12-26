@@ -8,6 +8,21 @@ restarted at v1.00; earlier changes (as "Tracklist" 0.0.1 to 0.5.1) are in
 
 ## [Unreleased]
 
+## [1.04] - 2026-12-26
+
+### Added
+- A **Help** page (**? Help** in the sidebar) that explains each part of the app.
+- **Look** in the sidebar: Light (the usual look), Dark, or Follow Windows, which changes along
+  with Windows. It replaces the ◐ button; a light or dark choice made with it carries over.
+
+### Changed
+- Slimmer scrollbars.
+- Uses Node.js 24, the current long-term version (was 22).
+- The app now runs as an ordinary user (`node`, uid 1000) instead of root. When it starts, it
+  makes the data folder belong to that user, so your existing playlists and MP3s keep working.
+  To run as your own user instead, set `PUID` and `PGID` in `.env`. If that user can't use the
+  data folder, the app runs as root as before and its log says why.
+
 ## [1.03] - 2026-11-17
 
 ### Changed

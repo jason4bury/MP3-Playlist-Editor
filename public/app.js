@@ -21,7 +21,10 @@
     newPlaylistTracks: document.getElementById('new-playlist-tracks'),
     createPlaylistBtn: document.getElementById('create-playlist-btn'),
     logoutBtn: document.getElementById('logout-btn'),
-    themeToggle: document.getElementById('theme-toggle'),
+    lookSelect: document.getElementById('look-select'),
+    helpBtn: document.getElementById('help-btn'),
+    helpPanel: document.getElementById('help-panel'),
+    helpPanelClose: document.getElementById('help-panel-close'),
 
     recentlyDeletedBtn: document.getElementById('recently-deleted-btn'),
     deletedPanel: document.getElementById('deleted-panel'),
@@ -1477,25 +1480,23 @@
     if (e.key !== 'Escape') return;
     el.aboutPanel.classList.add('hidden');
     el.deletedPanel.classList.add('hidden');
+    el.helpPanel.classList.add('hidden');
   });
 
-  // ---------- theme ----------
+  // ---------- help ----------
 
-  function applyTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    el.themeToggle.textContent = theme === 'dark' ? '◑' : '◐';
-  }
-
-  // The key keeps its old name so an existing theme choice carries over.
-  let savedTheme = 'light';
-  try { savedTheme = localStorage.getItem('tracklist-theme') || 'light'; } catch (e) {}
-  applyTheme(savedTheme);
-
-  el.themeToggle.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    try { localStorage.setItem('tracklist-theme', next); } catch (e) {}
+  el.helpBtn.addEventListener('click', () => el.helpPanel.classList.remove('hidden'));
+  el.helpPanelClose.addEventListener('click', () => el.helpPanel.classList.add('hidden'));
+  el.helpPanel.addEventListener('click', (e) => {
+    if (e.target === el.helpPanel) el.helpPanel.classList.add('hidden');
   });
+
+  // ---------- look ----------
+  // look.js has already set the look before the page drew (and follows Windows when asked);
+  // this keeps the box in step and saves a new choice for this browser.
+
+  el.lookSelect.value = document.documentElement.getAttribute('data-look') || 'light';
+  el.lookSelect.addEventListener('change', () => window.applyLook(el.lookSelect.value));
 
   // ---------- auth ----------
 

@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MP3 Playlist Editor</title>
+<script src="/look.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +21,6 @@
           <h1>MP3 Playlist Editor</h1>
           <p class="brand-sub">a plain-text playlist editor</p>
         </div>
-        <button id="theme-toggle" class="theme-toggle" title="Toggle light/dark" aria-label="Toggle light/dark theme">◐</button>
       </div>
 
       <div class="new-playlist">
@@ -46,6 +46,14 @@
           ⬆ Restore backup
           <input id="restore-input" type="file" accept=".json" hidden />
         </label>
+        <label class="look-label" title="Light or dark look">Look
+          <select id="look-select" aria-label="Look">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="system">Follow Windows</option>
+          </select>
+        </label>
+        <button id="help-btn" class="btn btn-ghost sidebar-footer-btn">? Help</button>
         <button id="about-btn" class="btn btn-ghost sidebar-footer-btn">ⓘ About</button>
         <button id="logout-btn" class="btn btn-ghost sidebar-footer-btn logout-btn hidden">🚪 Sign out</button>
       </div>
@@ -76,6 +84,55 @@
           <button id="restore-replace-btn" class="btn btn-danger-ghost">Replace all</button>
           <p class="restore-choice-note">Replaces your playlists with the ones in the backup. The current ones move to Recently deleted for 7 days.</p>
           <button id="restore-cancel-btn" class="btn btn-ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="help-panel" class="modal-overlay hidden">
+      <div class="modal help-modal">
+        <div class="modal-header">
+          <h2>Help</h2>
+          <button id="help-panel-close" class="player-close" title="Close" aria-label="Close">✕</button>
+        </div>
+        <div class="help-body">
+          <p>MP3 Playlist Editor turns a pasted list of songs into a playlist, matches your own MP3s to it, and exports them as numbered, tagged files (0001.mp3, 0002.mp3...) in playlist order, ready for a USB stick or a car stereo.</p>
+
+          <h3>Making a playlist</h3>
+          <ul>
+            <li>Type a name in <b>New playlist name</b> and press <b>+ Create</b>. You can give it a <b>Folder</b> to group playlists in the sidebar, and paste the songs straight into the box underneath.</li>
+            <li>Or paste the songs later into the paste box at the top of the playlist, one per line, such as <b>Artist - Title</b>. You can also load a .txt, .m3u or .cue file into the paste box. Songs already in the playlist are skipped.</li>
+            <li>Click a title or artist to change it. Changes save on their own.</li>
+          </ul>
+
+          <h3>Adding your MP3s</h3>
+          <ul>
+            <li>Drop a batch of MP3s on <b>Drop your MP3 files here</b>. Each one is matched to a song by its file name and tags.</li>
+            <li>Files that don't match wait in <b>Unassigned audio files</b>: pick the right song from the list beside each one.</li>
+            <li>To add one file to one song, drop it on that song's row, or use <b>+ mp3</b>.</li>
+            <li><b>+ cover</b> adds a picture to the playlist. It goes into every MP3 when you export.</li>
+          </ul>
+
+          <h3>Changing the order</h3>
+          <ul>
+            <li>Drag a song by its handle, or press <b>Alt+↑</b> and <b>Alt+↓</b>.</li>
+            <li><b>Sort</b> only changes what you see; choose <b>Manual order</b> again to drag. <b>Shuffle</b> really changes the order and saves it.</li>
+            <li><b>Ctrl+Z</b> undoes and <b>Ctrl+Y</b> redoes changes to the songs (not adding or removing MP3s).</li>
+          </ul>
+
+          <h3>Exporting</h3>
+          <ul>
+            <li><b>Export audio (.zip)</b> makes the numbered, tagged MP3s and a tracklist. Songs with no MP3 are left out, so there are no gaps in the numbers.</li>
+            <li><b>Export ▾</b> has the list as text, .m3u, .json or a .cue sheet.</li>
+          </ul>
+
+          <h3>The buttons on the left</h3>
+          <ul>
+            <li><b>Search all playlists</b> (or press <b>/</b>) finds a song in any playlist.</li>
+            <li><b>🗑 Recently deleted</b> brings back a playlist deleted in the last 7 days.</li>
+            <li><b>⬇ Backup all</b> saves every playlist in one file. <b>⬆ Restore backup</b> brings them back, added to yours or in place of them. The MP3s themselves aren't in the backup.</li>
+            <li><b>Look</b> switches between Light (the usual look), Dark, and Follow Windows. This browser remembers the choice.</li>
+            <li><b>? Help</b> shows this page. <b>ⓘ About</b> shows the version and a link to the source on GitHub. <b>🚪 Sign out</b> signs you out.</li>
+          </ul>
         </div>
       </div>
     </div>

@@ -13,6 +13,9 @@
 
 * { box-sizing: border-box; }
 
+/* Slim scrollbars, in the app's own colours. */
+html, * { scrollbar-width: thin; scrollbar-color: rgba(127, 127, 127, 0.45) transparent; }
+
 html, body {
   height: 100%;
   margin: 0;
@@ -57,19 +60,6 @@ h1, h2 {
   gap: 12px;
 }
 
-.theme-toggle {
-  margin-left: auto;
-  background: transparent;
-  border: 1px solid rgba(239,231,214,0.2);
-  color: var(--paper);
-  border-radius: 6px;
-  width: 30px;
-  height: 30px;
-  font-size: 14px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-.theme-toggle:hover { background: rgba(239,231,214,0.08); }
 
 .brand-mark {
   font-size: 26px;
@@ -1190,3 +1180,32 @@ label.btn { display: inline-flex; align-items: center; line-height: normal; }
 .playlist-header { justify-content: flex-start; }
 .playlist-header .title-row { flex: 1 1 260px; min-width: 0; }
 .playlist-header .header-actions { margin-left: auto; }
+
+/* ---------- Look and Help ---------- */
+
+.look-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: #ffffff;
+  padding: 2px 2px 4px;
+}
+.look-label select {
+  font-family: inherit;
+  font-size: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid rgba(239, 231, 214, 0.18);
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+
+.help-modal { width: 640px; }
+.help-body { font-size: 13px; line-height: 1.55; margin-top: 10px; color: var(--ink); }
+.help-body h3 { font-family: 'Fraunces', Georgia, serif; font-size: 15px; margin: 14px 0 4px; color: var(--teal); }
+.help-body p, .help-body li { margin: 4px 0; }
+.help-body ul { padding-left: 20px; margin: 4px 0; }
+[data-theme="dark"] .help-body { color: var(--paper); }
+[data-theme="dark"] .help-body h3 { color: #7fc4bf; }
