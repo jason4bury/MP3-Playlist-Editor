@@ -13,8 +13,13 @@
 
 * { box-sizing: border-box; }
 
-/* Slim scrollbars, in the app's own colours. */
-html, * { scrollbar-width: thin; scrollbar-color: rgba(127, 127, 127, 0.45) transparent; }
+/* Slim scrollbars, in the app's own colours. The sidebar is always dark, so it keeps the soft grey;
+   the paper-coloured main area and pop-ups get a darker thumb in the light look so it shows. */
+:root { --scrollbar: rgba(127, 127, 127, 0.45); }
+:root:not([data-theme="dark"]) .main,
+:root:not([data-theme="dark"]) .modal,
+:root:not([data-theme="dark"]) .menu { --scrollbar: #7d776b; }
+html, * { scrollbar-width: thin; scrollbar-color: var(--scrollbar) transparent; }
 
 html, body {
   height: 100%;

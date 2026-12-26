@@ -8,6 +8,12 @@ restarted at v1.00; earlier changes (as "Tracklist" 0.0.1 to 0.5.1) are in
 
 ## [Unreleased]
 
+## [1.05] - 2026-12-26
+
+### Fixed
+- The slim scrollbars are now easy to see in the light look (they were very faint). The dark look is
+  unchanged.
+
 ## [1.04] - 2026-12-26
 
 ### Added

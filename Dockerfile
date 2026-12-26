@@ -1,11 +1,11 @@
-# MP3 Playlist Editor v1.04. Build with: docker build -t jason4bury/mp3-playlist-editor:1.04 .
+# MP3 Playlist Editor v1.05. Build with: docker build -t jason4bury/mp3-playlist-editor:1.05 .
 # Node.js is pinned to an exact version so every build is the same; bump it here on purpose.
 ARG NODE_IMAGE=node:24.24.0-bookworm-slim
 FROM ${NODE_IMAGE}
 
 LABEL org.opencontainers.image.title="MP3 Playlist Editor" \
       org.opencontainers.image.description="Turn a pasted tracklist into a numbered, tagged MP3 playlist, self-hosted in Docker" \
-      org.opencontainers.image.version="1.04" \
+      org.opencontainers.image.version="1.05" \
       org.opencontainers.image.source="https://github.com/jason4bury/MP3-Playlist-Editor" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.authors="Jason Rhodes"

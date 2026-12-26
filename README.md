@@ -6,7 +6,7 @@
 
 A self-hosted web app that turns a pasted tracklist into a numbered, tagged MP3 playlist, run in Docker.
 
-![Version](https://img.shields.io/badge/version-v1.04-blue)
+![Version](https://img.shields.io/badge/version-v1.05-blue)
 ![Platform](https://img.shields.io/badge/platform-Docker-2496ED?logo=docker&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
